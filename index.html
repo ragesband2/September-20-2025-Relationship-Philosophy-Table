@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relationship Philosophy Table</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: white;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .table-container {
+            overflow-x: auto;
+            margin-bottom: 40px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+            transition: all 0.3s ease;
+        }
+
+        th {
+            background: rgba(255,255,255,0.2);
+            font-weight: bold;
+            position: sticky;
+            top: 0;
+        }
+
+        tr:hover {
+            background: rgba(255,255,255,0.05);
+        }
+
+        .clickable {
+            cursor: pointer;
+            position: relative;
+        }
+
+        .clickable::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: transparent;
+            transition: background 0.3s ease;
+        }
+
+        .image-cell img {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            display: none;
+            transition: all 0.5s ease;
+        }
+
+        .text-effect {
+            transition: filter 2s ease-in-out, color 2s ease-in-out;
+        }
+
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 0 5px currentColor; }
+            50% { box-shadow: 0 0 20px currentColor, 0 0 30px currentColor; }
+        }
+
+        .glowing {
+            animation: glow 2s infinite;
+        }
+
+        .color-changing {
+            animation: colorChange 3s infinite;
+        }
+
+        @keyframes colorChange {
+            0% { color: #ff6b6b; }
+            25% { color: #4ecdc4; }
+            50% { color: #45b7d8; }
+            75% { color: #f9ca24; }
+            100% { color: #ff6b6b; }
+        }
+
+        .voice-indicator {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(0,0,0,0.7);
+            color: white;
+            padding: 10px 15px;
+            border-radius: 20px;
+            display: none;
+            z-index: 1000;
+        }
+
+        @media (max-width: 768px) {
+            table {
+                font-size: 14px;
+            }
+            
+            th, td {
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Relationship Philosophy Table</h1>
+        
+        <div class="table-container">
+            <table id="philosophyTable">
+                <thead>
+                    <tr>
+                        <th>Category</th>
+                        <th>Philosophy Statement</th>
+                        <th>Visual Representation</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Polygamy Support</td>
+                        <td class="clickable text-effect">Mahal ko sila polygamy!!!!<br>Akin silang lahat<br>Akin ay akin!!!!!</td>
+                        <td class="image-cell"><img src="https://picsum.photos/seed/polygamy/300/200.jpg" alt="Polygamy"></td>
+                        <td><button onclick="playVoice('I love them polygamy! They are all mine!')">Play Voice</button></td>
+                    </tr>
+                    <tr>
+                        <td>Third Party Acceptance</td>
+                        <td class="clickable text-effect">Mahal ko sina third party<br>Mahal ko sina third wheel<br>Mahal ko sina rebound</td>
+                        <td class="image-cell"><img src="https://picsum.photos/seed/thirdparty/300/200.jpg" alt="Third Party"></td>
+                        <td><button onclick="playVoice('I love third parties, third wheels, rebounds')">Play Voice</button></td>
+                    </tr>
+                    <tr>
+                        <td>Monogamy Rejection</td>
+                        <td class="clickable text-effect">Hindi kita mahal monogamy<br>Hindi kita mahal bigamy<br>Sawa nako maging tanga</td>
+                        <td class="image-cell"><img src="https://picsum.photos/seed/monogamy/300/200.jpg" alt="Monogamy"></td>
+                        <td><button onclick="playVoice('I dont love monogamy, I dont love bigamy, Im tired of being foolish')">Play Voice</button></td>
+                    </tr>
+                    <tr>
+                        <td>Ex Relationship Views</td>
+                        <td class="clickable text-effect">Ayoko na sa ex<br>Gusto ko mahal ko sila<br>Iwan si ex hanap ako iba</td>
+                        <td class="image-cell"><img src="https://picsum.photos/seed/exrelationship/300/200.jpg" alt="Ex Relationship"></td>
+                        <td><button onclick="playVoice('I dont want my ex anymore, I want to love them, leave the ex find someone else')">Play Voice</button></td>
+                    </tr>
+                    <tr>
+                        <td>Legal & Political Stance</td>
+                        <td class="clickable text-effect">Ipatawad sa pilipinas article 69.69<br>Bahala sila sa buhay nila<br>Voting sona express ways ka ba</td>
+                        <td class="image-cell"><img src="https://picsum.photos/seed/legal/300/200.jpg" alt="Legal"></td>
+                        <td><button onclick="playVoice('Pardon in the Philippines Article 69.69, theyll take care of their lives, voting Sona expressways are you')">Play Voice</button></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="voice-indicator" id="voiceIndicator">
+            🔊 AI Voice Playing...
+        </div>
+    </div>
+
+    <script>
+        // Text-to-Speech functionality
+        const synth = window.speechSynthesis;
+        let utterance = null;
+
+        function playVoice(text) {
+            if (utterance && synth.speaking) {
+                synth.cancel();
+            }
+            
+            utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'tl-PH'; // Tagalog language
+            utterance.rate = 0.9;
+            utterance.pitch = 1;
+            utterance.volume = 1;
+            
+            utterance.onstart = () => {
+                document.getElementById('voiceIndicator').style.display = 'block';
+            };
+            
+            utterance.onend = () => {
+                document.getElementById('voiceIndicator').style.display = 'none';
+            };
+            
+            synth.speak(utterance);
+        }
+
+        // Click interaction for table cells
+        document.querySelectorAll('.clickable').forEach(cell => {
+            cell.addEventListener('click', function() {
+                // Show/hide image
+                const imageCell = this.parentElement.querySelector('.image-cell');
+                const img = imageCell.querySelector('img');
+                
+                if (img.style.display === 'none' || img.style.display === '') {
+                    img.style.display = 'block';
+                    
+                    // Apply visual effects
+                    this.classList.add('text-effect', 'color-changing', 'glowing');
+                    
+                    // Change image hue/saturation
+                    setTimeout(() => {
+                        img.style.filter = 'hue-rotate(90deg) saturate(150%)';
+                    }, 500);
+                    
+                    // Remove effects after 2 seconds
+                    setTimeout(() => {
+                        this.classList.remove('text-effect', 'color-changing', 'glowing');
+                        img.style.filter = 'none';
+                    }, 2500);
+                } else {
+                    img.style.display = 'none';
+                }
+            });
+        });
+
+        // Auto-play introduction
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                playVoice("Welcome to my relationship philosophy table. Explore my views on polygamy, third parties, and moving beyond traditional monogamy.");
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
